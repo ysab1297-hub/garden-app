@@ -1,27 +1,31 @@
-# Hardcoded values for the season and plant type
-season = "summer"  # TODO: Replace with input() to allow user interaction.
-plant_type = "flower"  # TODO: Replace with input() to allow user interaction.
 
-# Variable to hold gardening advice
-advice = ""
 
-# Determine advice based on the season
-if season == "summer":
-    advice += "Water your plants regularly and provide some shade.\n"
-elif season == "winter":
-    advice += "Protect your plants from frost with covers.\n"
-else:
-    advice += "No advice for this season.\n"
 
-# Determine advice based on the plant type
-if plant_type == "flower":
-    advice += "Use fertiliser to encourage blooms."
-elif plant_type == "vegetable":
-    advice += "Keep an eye out for pests!"
-else:
-    advice += "No advice for this type of plant."
+#define the season advice
 
-#The input() variablle for season and plant_type
+
+def get_season_advice(season: str) -> str:
+    season = season.strip().lower()
+    advice = {
+        "summer": "Water your plants regularly and provide some shade.",
+        "winter": "Protect your plants from frost with covers.",
+    }
+    return advice.get(season, "No advice for this season.")
+
+# Define the plant advice 
+def get_plant_advice(plant: str) -> str:
+    plant = plant.strip().lower()
+    advice = {
+        "flower": "Use fertiliser to encourage blooms.",
+        "vegetable": "Keep an eye out for pests!",
+    }
+    return advice.get(plant, "No advice for this type of plant.")
+
+
+
+
+
+#apply input() to season and plant_type
 
 def main() -> None:
     season = input("Please input the current season: ")
@@ -33,10 +37,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-
-# TODO: Examples of possible features to add:
+# TODO: 
 # - Add detailed comments explaining each block of code.
 # - Refactor the code into functions for better readability and modularity.
-# - Store advice in a dictionary for multiple plants and seasons.
-# - Recommend plants based on the entered season.
