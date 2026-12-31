@@ -21,8 +21,19 @@ elif plant_type == "vegetable":
 else:
     advice += "No advice for this type of plant."
 
-# Print the generated advice
-print(advice)
+#The input() variablle for season and plant_type
+
+def main() -> None:
+    season = input("Please input the current season: ")
+    plant = input("Please input your plant type: ")
+
+    print(f"Since the season is {season}, {get_season_advice(season)}")
+    print(f"Since your plant is {plant}, {get_plant_advice(plant)}")
+
+
+if __name__ == "__main__":
+    main()
+
 
 # TODO: Examples of possible features to add:
 # - Add detailed comments explaining each block of code.
